@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Eye break reminder",
+    "description": "After 20 minutes with a chat open in the Web GUI, a speech bubble appears against the sidebar edge at the top-left of the chat, reading \"Boss, let's take a break\". It fades in without sound. Hover or focus it to pause the countdown. Click × to dismiss it; otherwise it fades out after 45 seconds and the 20-minute timer restarts. Time is counted only while a chat is visible in this window. The embedded chat in the right Sidebar does not show its own bubble."
+  }
+}

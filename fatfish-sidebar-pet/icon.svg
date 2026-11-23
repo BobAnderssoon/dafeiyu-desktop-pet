@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="ffc-body" x1="8" y1="10" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fb2e8"/>
+      <stop offset="1" stop-color="#2f4c8f"/>
+    </linearGradient>
+  </defs>
+  <path d="M26 18.5c3.2-1.4 5.6-1.1 7.2.5-1.2 2.6-3.6 4.4-7.2 4.6z" fill="#2f4c8f"/>
+  <path d="M16.5 11.5c2.4-3.1 5.1-4.1 7.6-3.2-.2 2.6-2 4.6-5 5.6z" fill="#3a5fa8"/>
+  <ellipse cx="16" cy="21" rx="10.5" ry="8.5" fill="url(#ffc-body)"/>
+  <path d="M8.5 16.5c2.6-3.1 6.2-4.4 10-3.8-2.6 2.6-5.9 4.4-10 4.6z" fill="#a8cdf2" opacity=".85"/>
+  <circle cx="10.6" cy="19.2" r="2.5" fill="#ffffff"/>
+  <circle cx="11.1" cy="19.4" r="1.25" fill="#1d2a52"/>
+  <path d="M6.5 24.6c2.4 2.6 5.7 4.1 9.5 4.4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+</svg>

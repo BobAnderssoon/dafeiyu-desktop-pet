@@ -1,0 +1,3 @@
+- insert:
+    - id: fatfish-sidebar-pet
+      name: '@local/fatfish-sidebar-pet'

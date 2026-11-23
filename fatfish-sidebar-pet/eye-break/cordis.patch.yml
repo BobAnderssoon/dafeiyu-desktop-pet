@@ -1,0 +1,3 @@
+- insert:
+    - id: eye-break-reminder
+      name: '@local/eye-break-reminder'
