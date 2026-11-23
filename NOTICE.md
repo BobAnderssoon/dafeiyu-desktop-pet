@@ -11,7 +11,7 @@ This file records where the Whale Girl (大肥鱼) material in this repository c
 | 网站 | [鲸鱼娘开源资产库](https://treapgogo.github.io/deepseek-whale-girl/) |
 | 仓库 | [TreapGoGo/deepseek-whale-girl](https://github.com/TreapGoGo/deepseek-whale-girl) |
 | 维护者与作者 | **TreapGoGo**（社区自发维护） |
-| 本仓库取用的部分 | 首页「成熟比例鲸鱼娘」设定图与角色参考，以及它整理的表情包与社区资源 |
+| 本仓库用到的部分 | 首页「成熟比例鲸鱼娘」设定图与角色参考，以及它整理的 100 个表情 GIF；参考图与原文件不随本仓库分发 |
 
 鲸鱼娘是社区围绕 DeepSeek 官方标志里的鲸鱼自发创作、不断变化的去中心化形象，没有官方标准人设。资产库由社区自行维护，不代表深度求索公司或 DeepSeek 官方立场；本插件同样是非官方、非商业的社区作品，与深度求索公司没有关联。
 
@@ -23,8 +23,8 @@ This file records where the Whale Girl (大肥鱼) material in this repository c
 | --- | --- | --- |
 | 鲸鱼娘基础角色 | **上善无形** · [B 站声明](https://www.bilibili.com/opus/1231977657712771073) | CC BY-NC-SA 4.0；非商业、署名、衍生同协议 |
 | DeepSeek 女仆二次设计 | **ZipZipPipe** · [B 站声明](https://t.bilibili.com/1231980045693616162) | CC BY-NC-SA 4.0 |
-| `refs/dafeiyu-240/` 与 `assets/frames/` 的 100 个表情 GIF | **ming**（AI 辅助改绘、动作帧整理、配字与合成） | 新增贡献部分按 CC BY-NC-SA 4.0 提供，不覆盖第三方权利；原始说明见 [`refs/dafeiyu-240/来源与许可说明.txt`](refs/dafeiyu-240/来源与许可说明.txt) |
-| `refs/dafeiyu-sheet.png` 设定图 | 逐图作者**未核实** | 资产库中同类「大肥鱼三视图 · 女仆版」署名为世界猫，上游为 ZipZipPipe / 上善无形；以同一条授权链理解，但未取得逐图确认 |
+| 100 个表情 GIF（本仓库不含原文件） | **ming**（AI 辅助改绘、动作帧整理、配字与合成） | 新增贡献部分按 CC BY-NC-SA 4.0 提供，不覆盖第三方权利；原始说明见 [`docs/来源与许可说明.txt`](docs/来源与许可说明.txt) |
+| 参考用的设定图（未随仓库分发） | 逐图作者**未核实** | 资产库中同类「大肥鱼三视图 · 女仆版」署名为世界猫，上游为 ZipZipPipe / 上善无形；以同一条授权链理解，但未取得逐图确认 |
 
 `NOTICE` 中的 CC BY-NC-SA 4.0 指 [Creative Commons 署名—非商业性使用—相同方式共享 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。
 
@@ -43,7 +43,7 @@ English: the 26 glyphs in the working-pose pupils are cropped from the Autobot a
 
 ## 本仓库的二次创作 / What this repository adds
 
-插件里的头像不是上面任何一张原图。`refs/dafeiyu-sheet.png` 是重绘的输入，Qwen Image Edit（Replicate）与 Seedream 4.0 把它改成配对的开眼 / 闭眼半身像和思考姿态，再做色键抠图与底部淡出，最后缩到 640 × 640。构图、神态、光照和背景都与原图不同。流程见 [`fatfish-sidebar-pet/README.md`](fatfish-sidebar-pet/README.md) 的 "How the art was made"。
+插件里的头像不是上面任何一张原图。重绘的输入是一张 1448 × 1086 的设定图（未随本仓库分发），Qwen Image Edit（Replicate）与 Seedream 4.0 把它改成配对的开眼 / 闭眼半身像和思考姿态，再做色键抠图与底部淡出，最后缩到 640 × 640。构图、神态、光照和背景都与原图不同。流程见 [`fatfish-sidebar-pet/README.md`](fatfish-sidebar-pet/README.md) 的 "How the art was made"。
 
 ## 许可边界 / License boundaries
 
@@ -72,4 +72,4 @@ English: the 26 glyphs in the working-pose pupils are cropped from the Autobot a
 
 ## English summary
 
-The Fatfish / Whale Girl material in this repository is community art, aggregated by the community project *鲸鱼娘开源资产库* (Whale Girl Open Asset Library), <https://treapgogo.github.io/deepseek-whale-girl/>, maintained by **TreapGoGo**. The base character was created by **上善无形** and the DeepSeek maid redesign by **ZipZipPipe**, both publicly released under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike); the 100 sticker GIFs under `refs/dafeiyu-240/` and `assets/frames/` were adapted and assembled by **ming** under the same terms. The character sheet's per-image author is unverified. The library's own MIT and CC BY-SA 4.0 licenses cover only its site code and its prose and prompts, not the character sheets, community submissions or third-party assets. The busts in this plugin are derivative redraws of that art, not originals. This repository claims no copyright in the character design, grants no commercial rights to it, and follows CC BY-NC-SA 4.0 for the character art. Takedown requests: open an issue at the library's feedback form or in this repository.
+The Fatfish / Whale Girl material in this repository is community art, aggregated by the community project *鲸鱼娘开源资产库* (Whale Girl Open Asset Library), <https://treapgogo.github.io/deepseek-whale-girl/>, maintained by **TreapGoGo**. The base character was created by **上善无形** and the DeepSeek maid redesign by **ZipZipPipe**, both publicly released under CC BY-NC-SA 4.0 (attribution, non-commercial, share-alike); the 100 sticker GIFs were adapted and assembled by **ming** under the same terms. The character sheet's per-image author is unverified. The library's own MIT and CC BY-SA 4.0 licenses cover only its site code and its prose and prompts, not the character sheets, community submissions or third-party assets. The busts in this plugin are derivative redraws of that art, not originals. This repository claims no copyright in the character design, grants no commercial rights to it, and follows CC BY-NC-SA 4.0 for the character art. Takedown requests: open an issue at the library's feedback form or in this repository.

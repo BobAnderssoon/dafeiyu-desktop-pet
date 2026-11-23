@@ -135,7 +135,8 @@ itself is CSS, so changing its rim does not touch either image.
 
 ## How the art was made
 
-- Input: the supplied 1448 × 1086 character sheet. The old bust crop was
+- Input: the supplied 1448 × 1086 character sheet, not redistributed in this
+  repository. The old bust crop was
   `(20, 0) – (386, 470)`.
 - The final pair took six 1024 × 1024 Qwen Image Edit passes on Replicate: eyes
   closed, mouth closed, then eyes open, and finally a flat magenta chroma-key

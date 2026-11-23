@@ -1,6 +1,10 @@
 # macOS finder metadata
 .DS_Store
 
-# Scratch renders and experiments. These are working copies, not sources;
-# the art that ships lives in fatfish-sidebar-pet/assets and refs/.
+# Scratch renders and experiments, plus the reference art kept locally.
 work/
+
+# Third-party reference art and frame archives stay out of the published repo.
+/refs/
+/assets/
+/pet/

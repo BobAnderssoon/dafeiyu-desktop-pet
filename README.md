@@ -6,7 +6,7 @@ DeepSeek Harness 的本地插件项目：把左侧边栏收拾成角色优先的
 
 角色形象、参考图和帧素材来自社区，由 **鲸鱼娘开源资产库** 整理，维护者 **TreapGoGo**：[网站](https://treapgogo.github.io/deepseek-whale-girl/) · [GitHub](https://github.com/TreapGoGo/deepseek-whale-girl)。
 
-角色本身另有原作者：基础鲸鱼娘形象为 **上善无形**，DeepSeek 女仆二次设计为 **ZipZipPipe**，`refs/dafeiyu-240/` 与 `assets/frames/` 的表情 GIF 为 **ming** 改绘整理；三者公开声明均为 CC BY-NC-SA 4.0（署名、非商业、相同方式共享）。插件里的头像是在此之上重绘的二次创作。
+角色本身另有原作者：基础鲸鱼娘形象为 **上善无形**，DeepSeek 女仆二次设计为 **ZipZipPipe**，100 个表情 GIF 为 **ming** 改绘整理（原文件未随仓库分发）；三者公开声明均为 CC BY-NC-SA 4.0（署名、非商业、相同方式共享）。插件里的头像是在此之上重绘的二次创作。
 
 资产库是社区自发的非官方项目，不代表深度求索公司或 DeepSeek 官方立场；它的 MIT 与 CC BY-SA 4.0 许可只覆盖站点代码和自己的文字、提示词，角色设定图与社区投稿另行授权。本仓库不主张角色形象版权，不授予商业使用权，角色素材按 CC BY-NC-SA 4.0 使用。完整许可链与侵权处理方式见 [`NOTICE.md`](NOTICE.md)。
 
@@ -17,11 +17,10 @@ DeepSeek Harness 的本地插件项目：把左侧边栏收拾成角色优先的
 | 路径 | 内容 |
 | --- | --- |
 | `fatfish-sidebar-pet/` | 插件本体：`index.js`、`client.js`、`locale/`、`assets/`、README |
-| `refs/` | 设定图与参考图（`dafeiyu-sheet.png`、清理后的帧、240 帧归档） |
-| `assets/` | 帧序列与 `frames.json`，供切图脚本使用 |
-| `pet/` | 早期版本的成品贴图 |
-| `scripts/` | `split_frames.py`，把整张帧表切成单帧 |
-| `work/` | 中间渲染与试验脚本，不纳入版本控制 |
+| `docs/` | 表情包的原始授权说明（ming 的「来源与许可说明」） |
+| `work/` | 参考图、中间渲染与试验脚本，不纳入版本控制 |
+
+参考设定图、帧序列和归档包只留在本地 `work/`，不进仓库：仓库只放插件运行需要的文件，以及出处与许可说明。
 
 ## 开发
 
