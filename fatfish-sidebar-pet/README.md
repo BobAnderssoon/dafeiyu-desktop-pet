@@ -86,15 +86,17 @@ to request removal of any asset.
 A 38 px strip under the frame carries one line at a time, and a gear button
 beside it opens the pet's own settings window, centered over the app; Escape,
 the backdrop, or 完成 closes it. Every line opens by addressing its owner. The
-name defaults to 老大 and is editable in that window.
+name defaults to 老大 and is editable in that window. A line leaves on its own
+10 seconds after it appeared; a newer line takes the strip over sooner, and the
+timer restarts for each new line.
 
 - **Task lines.** Green folder text for a finished turn
   (“老大，{folder}里的任务弄完了”), orange for an approval, question or plan
   review that is waiting (“老大，你瞅眼{folder}里的任务”). Both read the
   Session stores rather than page text: a decision is listed only while it is
-  unanswered, and the folder comes from that Session's `cwd`. A line stays until
-  the next one replaces it; an approval line leaves when its request is
-  answered.
+  unanswered, and the folder comes from that Session's `cwd`. Each line leaves
+  after its 10 seconds, a newer line can replace it sooner, and an approval line
+  leaves as soon as its request is answered.
 - **Eye-break line.** After 20 minutes of visible time with the conversation on
   screen, “老大，咱得休息一下了”. This used to be the separate
   `@local/eye-break-reminder` bundle; the behavior now lives in this bundle and
@@ -157,6 +159,11 @@ itself is CSS, so changing its rim does not touch either image.
   filled with the nearest body/cloth colour; every other green gap is made
   transparent. One-pixel erosion removes the remaining fringe; no Gaussian blur
   is used, so the 1024 -> 640 downsample keeps a crisp edge.
+- The 26 pupil glyphs in the working pose are the Autobot alphabet from the
+  Transformers Wiki file [Autobot Translations.jpg](https://tfwiki.net/wiki/File:Autobot_Translations.jpg),
+  designed by Jim Sorenson. Each glyph is cropped from that sheet and the 26 are
+  packed into one strip per eye. See [`../NOTICE.md`](../NOTICE.md) for the
+  source, its fair-use status, and the removal route.
 
 ## Limitations
 

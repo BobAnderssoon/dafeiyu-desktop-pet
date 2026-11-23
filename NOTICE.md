@@ -28,6 +28,19 @@ This file records where the Whale Girl (大肥鱼) material in this repository c
 
 `NOTICE` 中的 CC BY-NC-SA 4.0 指 [Creative Commons 署名—非商业性使用—相同方式共享 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。
 
+## 瞳孔里的外星文字 / The glyph alphabet in the pupils
+
+思考状态下，双眼瞳孔会在 26 个「外星文字」之间轮换。这套字形另有出处，与上面的鲸鱼娘素材无关：
+
+- 来源：Transformers Wiki 的文件页 [Autobot Translations.jpg](https://tfwiki.net/wiki/File:Autobot_Translations.jpg)
+- 文字设计：**Jim Sorenson** 设计的 Autobot 字母表，大致参照《Cosmic Rust》一集中出现的书写
+- 文件页的标注：图片属于 _Transformers_ 品牌，版权最可能归其出品公司（Hasbro / Takara Tomy）。TFWiki 以「少量低分辨率图片用于说明」的合理使用方式收录该图；站点正文按 CC BY-SA 3.0 授权，但**图片本身不在该授权内**
+- 本插件的用法：从这张表里裁出 26 个字形，缩放后作为瞳孔贴图，仅作装饰，不参与任何文字编码或解码
+
+因此本插件不对这套字形主张任何权利，也不表示 Hasbro、Takara Tomy、TFWiki 或 Jim Sorenson 认可本项目。权利的归属以权利方与 TFWiki 的说明为准；收到权利方或 TFWiki 的移除要求，我们会替换或去掉这些瞳孔贴图。
+
+English: the 26 glyphs in the working-pose pupils are cropped from the Autobot alphabet sheet [Autobot Translations.jpg](https://tfwiki.net/wiki/File:Autobot_Translations.jpg) on Transformers Wiki, designed by Jim Sorenson. That file is hosted there under fair use; the Transformers brand and its copyrights belong to their owners, most likely Hasbro / Takara Tomy. TFWiki's text is CC BY-SA 3.0, which does not extend to the image. This project uses the glyphs only as decorative pupils, claims no rights in them, implies no endorsement, and will remove them on request.
+
 ## 本仓库的二次创作 / What this repository adds
 
 插件里的头像不是上面任何一张原图。`refs/dafeiyu-sheet.png` 是重绘的输入，Qwen Image Edit（Replicate）与 Seedream 4.0 把它改成配对的开眼 / 闭眼半身像和思考姿态，再做色键抠图与底部淡出，最后缩到 640 × 640。构图、神态、光照和背景都与原图不同。流程见 [`fatfish-sidebar-pet/README.md`](fatfish-sidebar-pet/README.md) 的 "How the art was made"。

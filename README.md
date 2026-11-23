@@ -10,6 +10,8 @@ DeepSeek Harness 的本地插件项目：把左侧边栏收拾成角色优先的
 
 资产库是社区自发的非官方项目，不代表深度求索公司或 DeepSeek 官方立场；它的 MIT 与 CC BY-SA 4.0 许可只覆盖站点代码和自己的文字、提示词，角色设定图与社区投稿另行授权。本仓库不主张角色形象版权，不授予商业使用权，角色素材按 CC BY-NC-SA 4.0 使用。完整许可链与侵权处理方式见 [`NOTICE.md`](NOTICE.md)。
 
+思考状态瞳孔里轮换的 26 个外星文字另有出处：取自 Transformers Wiki 的 Autobot 字母表（[Autobot Translations.jpg](https://tfwiki.net/wiki/File:Autobot_Translations.jpg)，设计者 Jim Sorenson），该图在 TFWiki 按合理使用收录，版权归 _Transformers_ 品牌方。范围与处理方式同样写在 `NOTICE.md`。
+
 ## 目录
 
 | 路径 | 内容 |
