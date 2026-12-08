@@ -86,17 +86,28 @@ to request removal of any asset.
 A 38 px strip under the frame carries one line at a time, and a gear button
 beside it opens the pet's own settings window, centered over the app; Escape,
 the backdrop, or 完成 closes it. Every line opens by addressing its owner. The
-name defaults to 老大 and is editable in that window. A line leaves on its own
-10 seconds after it appeared; a newer line takes the strip over sooner, and the
-timer restarts for each new line.
+name defaults to 老大 and is editable in that window. A task line stays on the
+strip until its conversation is opened. A newer line takes the strip over
+meanwhile; the older one waits its turn and comes back when the newer one is
+read. A line with no conversation to wait for leaves after 10 seconds.
 
 - **Task lines.** Green folder text for a finished turn
   (“老大，{folder}里的任务弄完了”), orange for an approval, question or plan
-  review that is waiting (“老大，你瞅眼{folder}里的任务”). Both read the
+  review that is waiting (“老大，你瞅眼{folder}里的任务”). Each new line also
+  flashes the strip's own outline in that colour: two 0.7 s pulses, restarted
+  by every new line, so a repeated notice still reads as news. The eye-break
+  line has no accent colour and leaves the outline alone. With reduced motion
+  on, the accent outline stays lit instead of blinking. Both kinds read the
   Session stores rather than page text: a decision is listed only while it is
-  unanswered, and the folder comes from that Session's `cwd`. Each line leaves
-  after its 10 seconds, a newer line can replace it sooner, and an approval line
-  leaves as soon as its request is answered.
+  unanswered, and the folder comes from that Session's `cwd`. Opening that
+  conversation reads the line: it leaves the strip and the next waiting line
+  appears. A line is not raised at all for the conversation already on screen,
+  and an approval line also leaves as soon as its request is answered. Two
+  finished turns in one Session share one line; a finished turn and a waiting
+  decision in the same Session are two lines, and opening the conversation
+  clears both. Clicking the line — or focusing it and pressing Enter — opens
+  that conversation: it dispatches a click on the Session's own sidebar row,
+  which is what a user click does, and the line leaves as the conversation opens.
 - **Eye-break line.** After 20 minutes of visible time with the conversation on
   screen, “老大，咱得休息一下了”. This used to be the separate
   `@local/eye-break-reminder` bundle; the behavior now lives in this bundle and
@@ -105,6 +116,46 @@ timer restarts for each new line.
   stored in `localStorage` under `ffc.settings.v1`. With task notices off no
   task line is shown and a showing one is removed; with the eye-break switch off
   the 20-minute timer does not run.
+
+## macOS notifications
+
+A task that lands while the window is in the background also raises a macOS
+notification, so the pet can reach the owner away from the screen.
+
+- **When.** A turn finishes, or an approval, question or plan review starts
+  waiting, and the DeepSeek Harness window is hidden or not focused. The strip
+  keeps its own behaviour for the same event; the banner is the out-of-window
+  half. A 3 s floor keeps a burst of events from stacking banners. The eye-break
+  reminder also raises one, forced past the focus check because that reminder
+  counts only time on screen and would otherwise never fire while you are away.
+- **Text.** Title 大肥鱼, body “老大，来活了！” for a task, and
+  “老大，咱再不休息眼睛要炸缸了” for the eye break, using the name from the pet's
+  settings. The banner is deliberately fixed: the strip carries which folder and
+  which Session.
+- **Click.** Clicking the banner brings DeepSeek Harness forward: the helper
+  activates the running app (`com.deepseek.dsh`), and launches it by bundle
+  identifier if it is closed. The helper leaves right after posting, so a click
+  relaunches it; the launch reads no `message.json` and therefore never posts a
+  second banner — that missing file is how it tells the two launches apart.
+- **Icon.** The pet's head, cropped from the same sprite the sidebar uses,
+  edge-to-edge so the face fills the square and macOS's hairline frame sits on
+  artwork rather than a white margin. Edge pixels are un-composited from the
+  source matte first, so no grey rim survives. It is the notifier app's bundle icon
+  and is also passed as the notification's attachment, so the portrait replaces
+  the generic app icon.
+- **The notifier app.** Notification Center takes the icon and the permission
+  from the app that *posts*, and a Client module cannot start a process. The
+  bundle therefore ships a small native notifier — Swift source, a universal
+  binary, the plist and the icns in `notifier/`. The Host half assembles it on
+  first use into `~/Library/Application Support/FatfishNotifier` and ad-hoc signs
+  it: an unsigned bundle is refused notification authorization with
+  `UNErrorDomain code 1`, and the signature has to be made after the files are in
+  place. `notifier/build.sh` rebuilds the binary from `notifier/main.swift`.
+- **Permission.** macOS asks once, for “大肥鱼”. Until it is allowed no banner
+  appears; the strip is unaffected. The app can be muted later in System
+  Settings.
+- **Switch.** The 任务提示 switch in the pet's settings turns both the strip and
+  the notifications off.
 
 ## Where it turns itself off
 
@@ -132,6 +183,10 @@ The variables are cleared whenever the frame is hidden, so the menu closes up.
 The sprite is two 640 × 640 frames side by side (eyes open, eyes closed) in one
 WebP; the thinking pose is a separate 640 × 640 transparent WebP. The frame
 itself is CSS, so changing its rim does not touch either image.
+The notice flash is the `ffc-notice-blink` keyframes in the `STYLE` sheet:
+700 ms per pulse, two pulses, applied only while the strip carries a `done` or
+`attention` line. `NOTICE_MS` now covers only the lines that time out on their
+own (the eye-break nudge and another plugin's `window.__ffcSay` message).
 
 ## How the art was made
 
@@ -182,6 +237,19 @@ itself is CSS, so changing its rim does not touch either image.
   buttons opt back into pointer events.
 - The thinking swap watches the reasoning row's `data-streaming` attribute. A
   chat that hides or does not render reasoning will keep the neutral image.
+- A task line is read by watching `retainedBy.mainView` on the Session list row,
+  which only the conversation on screen holds. A release that renames that
+  reference source leaves the lines waiting on the strip; an answered approval
+  still leaves on its own.
+- Notifications come from a separate helper app, so macOS attributes them to
+  大肥鱼 rather than DeepSeek Harness, and the first install needs a write into
+  Application Support plus an ad-hoc `codesign` run. When either fails the strip
+  still works and the banner is simply silent. Notifications are macOS-only; the
+  route reports `unsupported` elsewhere.
+- A line opens its conversation by finding the sidebar row with
+  `data-row-key="session:<id>"` and clicking it. Rows exist only while their
+  workspace group is expanded; with the group collapsed, or on an archived row,
+  the click has nothing to open and the line stays.
 - The dock and the frame toggle move the owner's DOM nodes rather than
   re-rendering them. A DSH release that re-mounts those nodes or changes their
   structure can leave the dock or toggle slot empty; the plugin puts both back

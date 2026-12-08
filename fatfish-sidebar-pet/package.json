@@ -1,9 +1,9 @@
 {
   "name": "@local/fatfish-sidebar-pet",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Cleans up the left sidebar and shows a breathing, blinking Fatfish bust above the menu.",
+  "description": "Cleans up the left sidebar, shows a breathing Fatfish bust above the menu, and raises a macOS notification when a task lands while you are away.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -18,10 +18,13 @@
     "docs",
     "icon.svg",
     "README.md",
+    "notifier",
     "assets"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
